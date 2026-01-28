@@ -41,4 +41,6 @@ const officeSchema = new mongoose.Schema({
   timestamps: true
 });
 
+officeSchema.index({ location: '2dsphere' });
+
 module.exports = mongoose.model('Office', officeSchema);
