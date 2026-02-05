@@ -57,3 +57,58 @@ exports.deleteOffice = async (req, res) => {
     res.status(400).json({ success: false, error: error.message });
   }
 };
+
+// @desc    Get office services
+// @route   GET /api/v1/offices/:id/services
+exports.getOfficeServices = async (req, res) => {
+  try {
+    const office = await Office.findById(req.params.id).populate('services');
+    if (!office) return res.status(404).json({ success: false, message: 'Office not found' });
+    res.status(200).json({ success: true, data: office.services });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get office hours
+// @route   GET /api/v1/offices/:id/hours
+exports.getOfficeHours = async (req, res) => {
+  try {
+    const office = await Office.findById(req.params.id);
+    if (!office) return res.status(404).json({ success: false, message: 'Office not found' });
+    res.status(200).json({ success: true, data: office.hours });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get office availability
+// @route   GET /api/v1/offices/:id/availability
+exports.getOfficeAvailability = async (req, res) => {
+  try {
+    const office = await Office.findById(req.params.id);
+    if (!office) return res.status(404).json({ success: false, message: 'Office not found' });
+    // For MVP, we'll just return a placeholder or any specific availability field if added later
+    res.status(200).json({ success: true, data: { status: 'Open', message: 'Standard operational hours' } });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get office documents
+// @route   GET /api/v1/offices/:id/documents
+exports.getOfficeDocuments = async (req, res) => {
+  try {
+    const office = await Office.findById(req.params.id).populate({
+      path: 'services',
+      populate: { path: 'requirements' }
+    });
+    if (!office) return res.status(404).json({ success: false, message: 'Office not found' });
+    
+    // Flatten all documents required by services at this office
+    const documents = [...new Set(office.services.flatMap(s => s.requirements))];
+    res.status(200).json({ success: true, data: documents });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};

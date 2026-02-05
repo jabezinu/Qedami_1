@@ -5,7 +5,11 @@ const {
   createService,
   updateService,
   deleteService,
-  getServiceDocuments
+  getServiceDocuments,
+  getServiceChecklist,
+  getServiceForms,
+  getServiceOffices,
+  getServiceAvailability
 } = require('../controllers/serviceController');
 
 const router = express.Router();
@@ -20,5 +24,9 @@ router.route('/:id')
   .delete(deleteService);
 
 router.get('/:id/documents', getServiceDocuments);
+router.get('/:id/checklist', getServiceChecklist);
+router.get('/:id/forms', getServiceForms);
+router.get('/:id/offices', getServiceOffices);
+router.get('/:id/availability', getServiceAvailability);
 
 module.exports = router;

@@ -4,7 +4,11 @@ const {
   getOffice,
   createOffice,
   updateOffice,
-  deleteOffice
+  deleteOffice,
+  getOfficeServices,
+  getOfficeHours,
+  getOfficeAvailability,
+  getOfficeDocuments
 } = require('../controllers/officeController');
 
 const router = express.Router();
@@ -17,5 +21,10 @@ router.route('/:id')
   .get(getOffice)
   .put(updateOffice)
   .delete(deleteOffice);
+
+router.get('/:id/services', getOfficeServices);
+router.get('/:id/hours', getOfficeHours);
+router.get('/:id/availability', getOfficeAvailability);
+router.get('/:id/documents', getOfficeDocuments);
 
 module.exports = router;

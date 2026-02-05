@@ -74,3 +74,51 @@ exports.getServiceDocuments = async (req, res) => {
     res.status(500).json({ success: false, error: error.message });
   }
 };
+
+// @desc    Get service checklist
+// @route   GET /api/v1/services/:id/checklist
+exports.getServiceChecklist = async (req, res) => {
+  try {
+    const service = await Service.findById(req.params.id);
+    if (!service) return res.status(404).json({ success: false, message: 'Service not found' });
+    res.status(200).json({ success: true, data: service.checklist });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get service forms
+// @route   GET /api/v1/services/:id/forms
+exports.getServiceForms = async (req, res) => {
+  try {
+    const service = await Service.findById(req.params.id).populate('forms');
+    if (!service) return res.status(404).json({ success: false, message: 'Service not found' });
+    res.status(200).json({ success: true, data: service.forms });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get service offices
+// @route   GET /api/v1/services/:id/offices
+exports.getServiceOffices = async (req, res) => {
+  try {
+    const service = await Service.findById(req.params.id).populate('offices');
+    if (!service) return res.status(404).json({ success: false, message: 'Service not found' });
+    res.status(200).json({ success: true, data: service.offices });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get service availability
+// @route   GET /api/v1/services/:id/availability
+exports.getServiceAvailability = async (req, res) => {
+  try {
+    const service = await Service.findById(req.params.id);
+    if (!service) return res.status(404).json({ success: false, message: 'Service not found' });
+    res.status(200).json({ success: true, data: { availabilityNotes: service.availabilityNotes } });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};

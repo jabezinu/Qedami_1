@@ -57,3 +57,54 @@ exports.getCategories = async (req, res, next) => {
     res.status(500).json({ success: false, error: error.message });
   }
 };
+
+// @desc    Browse all services
+// @route   GET /api/v1/scout/services
+exports.getBrowseServices = async (req, res) => {
+  try {
+    const services = await Service.find().populate('category');
+    res.status(200).json({ success: true, count: services.length, data: services });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get single service (Browse)
+// @route   GET /api/v1/scout/services/:id
+exports.getBrowseService = async (req, res) => {
+  try {
+    const service = await Service.findById(req.params.id)
+      .populate('category')
+      .populate('requirements')
+      .populate('offices')
+      .populate('forms');
+    
+    if (!service) return res.status(404).json({ success: false, message: 'Service not found' });
+    res.status(200).json({ success: true, data: service });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Browse all offices
+// @route   GET /api/v1/scout/offices
+exports.getBrowseOffices = async (req, res) => {
+  try {
+    const offices = await Office.find();
+    res.status(200).json({ success: true, count: offices.length, data: offices });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Get single office (Browse)
+// @route   GET /api/v1/scout/offices/:id
+exports.getBrowseOffice = async (req, res) => {
+  try {
+    const office = await Office.findById(req.params.id).populate('services');
+    if (!office) return res.status(404).json({ success: false, message: 'Office not found' });
+    res.status(200).json({ success: true, data: office });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
